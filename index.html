@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع عدي Ai - الصف الثامن</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root { --p: #00d1b2; --bg: #0a0a0a; --card: #1a1a1a; --text: #f5f5f5; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; }
+        .screen { display: none; width: 90%; max-width: 450px; background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.8); animation: fadeIn 0.4s; }
+        .active { display: block; }
+        .btn { background: var(--p); color: #000; border: none; padding: 15px; border-radius: 10px; width: 100%; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        input { width: 100%; padding: 15px; margin-top: 15px; border-radius: 10px; border: 1px solid #444; background: #000; color: var(--p); font-size: 20px; box-sizing: border-box; text-align: center; }
+        #codeCard { background: #000; padding: 15px; border-radius: 10px; text-align: right; font-family: monospace; border: 1px solid var(--p); margin-top: 20px; font-size: 13px; color: #79c0ff; }
+        canvas { background: #fff; border-radius: 10px; margin-top: 20px; padding: 5px; }
+        .footer { margin-top: 20px; font-size: 12px; color: #888; border-top: 1px solid #333; padding-top: 10px; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="s1" class="screen active">
+        <p style="color: var(--p);">أهلاً بك في برنامج عدي Ai</p>
+        <h1 style="margin: 10px 0;">مشروع الرياضيات 🎓</h1>
+        <p>إشراف الطالب: عدي المشد</p>
+        <button class="btn" onclick="go(2)">إبـــدأ الآن</button>
+    </div>
+
+    <div id="s2" class="screen">
+        <h3>حساب فاتورة الكهرباء</h3>
+        <label>أدخل الاستهلاك بالواط (KWH):</label>
+        <input type="number" id="watts" placeholder="مثال: 130">
+        <button class="btn" onclick="calc()">عرض الحل المبرمج 📊</button>
+    </div>
+
+    <div id="s3" class="screen">
+        <h2 style="color: var(--p);">النتيجة النهائية</h2>
+        <div id="res" style="font-size: 30px; margin: 10px 0;"></div>
+        
+        <div id="codeCard">
+            <div style="color: #8b949e;">// شريحة الحل المبرمج</div>
+            <div>y = (0.23 * <span id="valX" style="color: #ff7b72;">0</span>) + 11.50</div>
+            <div style="color: #7ee787; margin-top: 5px;" id="valY"></div>
+        </div>
+
+        <canvas id="chart"></canvas>
+        
+        <div class="footer">
+            <b>فريق العمل:</b><br>
+            علي سعيد - عبدالله نضال - عبدالرحمن أحمد<br>
+            عبدالله عمر - عدي المشد
+        </div>
+        <button class="btn" style="background: #333; color: #fff;" onclick="go(2)">إعادة الحساب</button>
+    </div>
+
+<script>
+    function go(n) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('s' + n).classList.add('active');
+    }
+
+    let myChart;
+    function calc() {
+        const x = parseFloat(document.getElementById('watts').value);
+        if (!x) return alert("أدخل الرقم أولاً!");
+
+        const total = (x * 0.23) + 11.50;
+        document.getElementById('res').innerText = total.toFixed(2) + " درهم";
+        document.getElementById('valX').innerText = x;
+        document.getElementById('valY').innerText = "Total = " + total.toFixed(2) + " AED";
+
+        go(3);
+
+        const ctx = document.getElementById('chart').getContext('2d');
+        if (myChart) myChart.destroy();
+        myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['استهلاك', 'رسوم'],
+                datasets: [{ data: [x * 0.23, 11.50], backgroundColor: ['#00d1b2', '#3498db'] }]
+            },
+            options: { plugins: { legend: { display: false } } }
+        });
+    }
+</script>
+</body>
+</html>
